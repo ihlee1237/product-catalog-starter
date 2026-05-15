@@ -102,6 +102,9 @@ function App() {
 			.finally(() => {
 				setLoading(false);
 			});
+		return () => {
+			controller.abort();
+		};
 	}, [debouncedQuery, category, page]);
 
 	/* ════════════════════════════════════════════════════════════════
